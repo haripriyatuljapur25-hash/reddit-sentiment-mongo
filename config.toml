@@ -1,0 +1,32 @@
+[reddit]
+client_id = "CzcowlpYHx7Mtz_YOIHXAQ"
+client_secret = "YY7ADN-fK6QNguxmBLmFvbG2KifOLA"
+user_agent = "Social media insights by u/Spiritual_Nail_5201"
+# Note: username/password are not needed for this app flow.
+
+[tracking]
+# Use "all" to monitor the whole site (still filtered by product aliases/keywords).
+# You can also provide a list like: "technology,Apple,android,iphone,buildapc"
+subreddits = "all"
+
+# Optional pre-filter. Leave empty [] to capture more data.
+include_keywords = ["iphone", "galaxy", "pixel", "airpods", "macbook", "rtx 4090", "ps5", "xbox"]
+
+# Ignore items older than this many hours.
+max_age_hours = 72
+
+[weights]
+# Subreddit relevance multipliers (default = 1.0 if a subreddit isn’t listed).
+# Add any subs you care about; keys are case-insensitive.
+subreddit = { iphone = 1.5, Apple = 1.3, android = 1.2, buildapc = 1.1, technology = 1.0 }
+
+# Recency decay half-life in hours (controls how quickly older items lose weight).
+half_life_hours = 24
+
+# Fuzzy matching threshold for product alias detection (0–100). Higher = stricter.
+fuzzy_threshold = 85
+
+[storage]
+# Your MongoDB Atlas URI
+mongo_uri = "mongodb+srv://app_user:Haripriya1234@cluster0.tkwfc8q.mongodb.net/?appName=Cluster0"
+db_name = "reddit_sentiment"
